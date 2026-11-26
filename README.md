@@ -44,3 +44,6 @@ do not delete existing rows. ImportYear and ImportOnStartup settings are no long
 
 Vue's /api proxy forwards requests to this service. Its existing URLs and response
 fields are preserved. For production, configure the same reverse proxy.
+
+DbManager uses Entity Framework Core and LINQ. F1DbContext exposes DbSet properties and maps the existing MySQL schema. Contexts are scoped per HTTP request. No automatic migrations or schema creation run. ImportService remains the separate SQL upsert importer.
+

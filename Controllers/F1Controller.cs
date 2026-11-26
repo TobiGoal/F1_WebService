@@ -23,9 +23,9 @@ public class F1Controller(DbManager db) : ControllerBase
         var races = await db.GetRaces(year);
         if (round < 1 || round > races.Count) return NotFound(new { error = "Race not found." });
         var race = races[round - 1];
-        int session = Convert.ToInt32(race["session_key"]);
-        race["drivers"] = await db.GetDrivers(session);
-        race["results"] = await db.GetResults(session);
+        int session = race.session_key;
+        race.drivers = await db.GetDrivers(session);
+        race.results = await db.GetResults(session);
         return Ok(race);
     }
 
@@ -33,7 +33,7 @@ public class F1Controller(DbManager db) : ControllerBase
     public async Task<IActionResult> GetStandings(int year)
     {
         var latest = await db.GetLatestRace(year);
-        int session = latest == null ? -1 : Convert.ToInt32(latest["session_key"]);
+        int session = latest == null ? -1 : latest.session_key;
         return Ok(new {
             year, standings_session = latest,
             drivers = await db.GetDrivers(session),

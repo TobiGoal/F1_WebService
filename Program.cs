@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace F1_Webservice;
 
 public class Program
@@ -44,7 +46,9 @@ public class Program
             }
         }
 
-        builder.Services.AddSingleton(new DbManager(connectionString));
+        builder.Services.AddDbContext<F1DbContext>(options =>
+            options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 0))));
+        builder.Services.AddScoped<DbManager>();
         builder.Services.AddControllers();
         var app = builder.Build();
         app.UseExceptionHandler(errors => errors.Run(async context =>
