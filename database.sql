@@ -45,3 +45,10 @@ CREATE TABLE IF NOT EXISTS f1_team_standings (
   points DECIMAL(7,2),
   PRIMARY KEY (session_key, team_name)
 );
+
+CREATE TABLE IF NOT EXISTS quiz_user (
+  user_id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  saison INT NOT NULL,
+  quiz_score INT DEFAULT 0
+);

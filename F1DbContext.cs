@@ -11,9 +11,19 @@ public class F1DbContext(DbContextOptions<F1DbContext> options) : DbContext(opti
     public DbSet<DriverStanding> DriverStandings => Set<DriverStanding>();
     public DbSet<TeamStanding> TeamStandings => Set<TeamStanding>();
 
+    public DbSet<QuizUser> QuizUsers => Set<QuizUser>();
+
     // Map the existing tables without changing the database or Vue's JSON fields.
     protected override void OnModelCreating(ModelBuilder model)
     {
+        var quizUser = model.Entity<QuizUser>();
+        quizUser.ToTable("quiz_user");
+        quizUser.HasKey(u => u.user_id);
+        quizUser.Property(u => u.user_id).ValueGeneratedOnAdd();
+        quizUser.Property(u => u.username).HasMaxLength(50).IsRequired();
+        quizUser.HasIndex(u => u.username).IsUnique();
+        quizUser.Property(u => u.quiz_score).HasDefaultValue(0);
+
         var race = model.Entity<StoredRace>();
         race.ToTable("f1_races");
         race.HasKey(r => r.session_key);

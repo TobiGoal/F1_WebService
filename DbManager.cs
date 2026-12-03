@@ -46,4 +46,11 @@ public class DbManager(F1DbContext db)
         db.Races.AsNoTracking().Where(r => r.session_key == session)
             .Select(r => new Track { name = r.circuit_short_name, country = r.country_name })
             .FirstOrDefaultAsync();
+    public async Task<QuizUser> SaveQuizUser(string username, int saison, int score)
+    {
+        var user = new QuizUser { username = username, saison = saison, quiz_score = score };
+        db.QuizUsers.Add(user);
+        await db.SaveChangesAsync();
+        return user;
+    }
 }
