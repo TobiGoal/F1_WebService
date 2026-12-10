@@ -9,6 +9,13 @@ namespace F1_Webservice.Controllers;
 [Route("api/quiz/users")]
 public class QuizController(DbManager db) : ControllerBase
 {
+    [HttpGet]
+    public async Task<ActionResult<List<QuizUser>>> GetUsers()
+    {
+        var users = await db.GetQuizUsers();
+        return Ok(users);
+    }
+
     [HttpPost]
     public async Task<IActionResult> CreateUser([FromBody] CreateQuizUserRequest request)
     {

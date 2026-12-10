@@ -53,4 +53,10 @@ public class DbManager(F1DbContext db)
         await db.SaveChangesAsync();
         return user;
     }
+
+    public Task<List<QuizUser>> GetQuizUsers() =>
+        db.QuizUsers.AsNoTracking()
+            .OrderByDescending(user => user.quiz_score)
+            .ThenBy(user => user.username)
+            .ToListAsync();
 }
